@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <title>BYTEHUB | Technology Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>BYTEHUB.</h1>
+
+        <nav>
+    <a href="#">Home</a>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+</nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Technology. Redefined.</h2>
+
+            <p>
+                Discover premium technology,
+                computers and accessories.
+            </p>
+
+            <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+                Explore Products
+            </button>
+        </section>
+
+        
+<section id="products" class="products">
+    <div class="section-heading">
+        <h2>Featured Products</h2>
+        <p>Discover technology built for your lifestyle.</p>
+    </div>
+
+   <div class="search-box">
+    <input type="text" id="productSearch" placeholder="Search products...">
+</div>
+
+    <div class="product-container">
+
+        <div class="product-card">
+           <div class="product-image">
+    <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600" alt="Gaming Laptop">
+    </div>
+            <h3>Gaming Laptop</h3>
+            <p>Powerful performance for gaming and work.</p>
+            <h4>RM 3,999</h4>
+            <button onclick="openProductDetails('laptop')">View Details</button>
+            <button onclick="addToCart('Gaming Laptop', 3999)">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+           <div class="product-image">
+    <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?w=600" alt="Mechanical Keyboard">
+</div>
+            <h3>Mechanical Keyboard</h3>
+            <p>Premium typing experience with RGB lighting.</p>
+            <h4>RM 299</h4>
+            <button onclick="openProductDetails('keyboard')">View Details</button>
+            <button onclick="addToCart('Mechanical Keyboard', 299)">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+           <div class="product-image">
+    <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=600" alt="Wireless Gaming Mouse">
+</div>
+            <h3>Wireless Gaming Mouse</h3>
+            <p>Precision control and comfortable design.</p>
+            <h4>RM 189</h4>
+            <button onclick="openProductDetails('mouse')">View Details</button>
+            <button onclick="addToCart('Wireless Gaming Mouse', 189)">Add to Cart</button>
+        </div>
+
+       </div>
+</section>
+
+<div id="product-modal" class="product-modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeProductDetails()">&times;</span>
+        <img id="modal-image" src="" alt="Product Image">
+<h2 id="modal-title"></h2>
+<p id="modal-description"></p>
+        <button onclick="closeProductDetails()">Close</button>
+    </div>
+</div>
+
+<section id="about">
+    <h2>About BYTEHUB</h2>
+    <p>Your destination for modern technology.</p>
+</section>
+
+<section id="cart">
+          
+    <h2>Your Shopping Cart</h2>
+
+    <div id="cart-list">
+        <p>Your cart is empty.</p>
+    </div>
+
+    <p>Items in cart: <span id="cart-items">0</span></p>
+    <p>Total: RM <span id="cart-total">0.00</span></p>
+
+<button onclick="checkout()">Proceed to Checkout</button>
+
+<div id="checkout-form" style="display: none;">
+    <h2>Customer Details</h2>
+    <div id="order-summary"></div>
+
+    <input type="text" id="customer-name" placeholder="Full Name">
+
+    <input type="tel" id="customer-phone" placeholder="Phone Number">
+
+    <textarea id="customer-address" placeholder="Delivery Address"></textarea>
+
+    <h3>Payment Method</h3>
+
+<label>
+    <input type="radio" name="payment" value="Cash on Delivery" checked>
+    Cash on Delivery
+</label>
+
+<br><br>
+
+<label>
+    <input type="radio" name="payment" value="Online Banking">
+    Online Banking
+</label>
+
+<br><br>
+
+<label>
+    <input type="radio" name="payment" value="E-Wallet">
+    E-Wallet
+</label>
+
+<br><br>
+
+<button onclick="placeOrder()">Place Order</button>
+</div>
+
+</section>
+    </main>
+<section id="order-history">
+    <h2>My Order History</h2>
+    <div id="order-history-list">
+        <p>No previous orders yet.</p>
+    </div>
+</section>
+   <footer id="contact">
+    <h2>Contact BYTEHUB</h2>
+    <p>Have questions? Get in touch with us.</p>
+    <p>Email: <a href="mailto:support@bytehub.com">support@bytehub.com</a></p>
+<p>WhatsApp: <a href="https://wa.me/60123039050" target="_blank">+60 12-303 9050</a></p>
+    <p>© 2026 BYTEHUB. All rights reserved.</p>
+   <button id="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+    ↑ Back to Top
+</button> 
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
